@@ -119,5 +119,16 @@
   "archive": {
     "enabled": true,
     "path": "data/archive"
+  },
+  "feedback": {
+    "path": "data/feedback.json"
+  },
+  "trends": {
+    "path": "data/trends.json",
+    "maxRuns": 90
+  },
+  "dashboard": {
+    "enabled": true,
+    "path": "data/dashboard"
   }
 }

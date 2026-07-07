@@ -31,6 +31,10 @@
 - 自动标注任务类型：Image generation、Video generation、3D generation、Multimodal LLM 等
 - 自动解析 project page、GitHub repo、demo、dataset 等开放产物链接
 - 自动给出 `Read today`、`Skim soon`、`Track artifacts`、`Defer` 阅读优先级
+- 自动生成结构化精读字段：问题、方法、证据、局限、研究价值
+- 维护历史趋势：近 7 次任务、来源、venue、阅读优先级分布
+- 支持本地反馈加权：like、read_later、skip、偏好关键词和关注作者机构
+- 生成静态 Dashboard：`data/dashboard/index.html`
 - 抽取摘要和主图：arXiv 优先尝试 ar5iv 首图，其他论文尝试 DOI 页面 `og:image`
 - 生成 HTML 邮件日报
 - 可选归档每日 JSON 和 HTML 结果
@@ -80,7 +84,27 @@ Register-ScheduledTask -TaskName "Research Daily Literature Digest" -Action $act
 - `search.lookbackDays`：检索最近多少天的论文。
 - `search.candidatePoolSize`：粗筛候选池大小。
 - `search.finalSelectionCount`：日报最终篇数。
+- `feedback.path`：本地兴趣反馈文件。首次运行会自动创建模板。
+- `trends.path`：历史趋势 JSON 文件。
+- `dashboard.path`：静态 Dashboard 输出目录。
 - `smtp`：SMTP 服务器配置。建议使用邮箱服务商提供的应用专用密码。
+
+## 反馈加权
+
+首次运行后会生成 `data/feedback.json`。可以手动编辑：
+
+```json
+{
+  "likedKeywords": ["video generation", "Gaussian splatting"],
+  "skippedKeywords": ["medical image segmentation"],
+  "trackedAuthorsOrOrgs": ["NVIDIA", "Google DeepMind"],
+  "papers": {
+    "example normalized title": { "action": "like" }
+  }
+}
+```
+
+`action` 支持 `like`、`read_later`、`skip`。反馈不会改变六维原始分数，只会在排序时添加可追踪的 `feedbackAdjustment`。
 
 ## 注意
 
