@@ -36,10 +36,28 @@ function mergePaper(a, b) {
     ...Object.fromEntries(Object.entries(b).filter(([, value]) => value !== undefined && value !== null && value !== '')),
     abstract: longest(a.abstract, b.abstract),
     authors: a.authors?.length >= b.authors?.length ? a.authors : b.authors,
+    affiliations: unique([...(a.affiliations || []), ...(b.affiliations || [])]),
+    authorAffiliations: mergeAuthorAffiliations(a.authorAffiliations, b.authorAffiliations),
     links: Array.from(new Set([...(a.links || []), ...(b.links || [])]))
   };
 }
 
 function longest(a = '', b = '') {
   return b.length > a.length ? b : a;
+}
+
+function mergeAuthorAffiliations(a = [], b = []) {
+  const merged = new Map();
+  for (const item of [...a, ...b]) {
+    if (!item?.author) continue;
+    const affiliations = unique([...(merged.get(item.author) || []), ...(item.affiliations || [])]);
+    merged.set(item.author, affiliations);
+  }
+  return [...merged.entries()]
+    .map(([author, affiliations]) => ({ author, affiliations }))
+    .filter((item) => item.affiliations.length);
+}
+
+function unique(values) {
+  return Array.from(new Set(values.filter(Boolean)));
 }

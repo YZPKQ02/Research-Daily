@@ -109,6 +109,9 @@
     "to": ["recipient@example.com"],
     "subjectPrefix": "Research Daily"
   },
+  "digest": {
+    "language": "zh"
+  },
   "smtp": {
     "host": "smtp.example.com",
     "port": 587,

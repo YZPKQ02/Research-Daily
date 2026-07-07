@@ -12,12 +12,18 @@ export async function searchCrossref(config) {
 }
 
 function mapWork(work) {
+  const authorAffiliations = (work.author || []).map((author) => ({
+    author: [author.given, author.family].filter(Boolean).join(' '),
+    affiliations: (author.affiliation || []).map((affiliation) => affiliation.name).filter(Boolean)
+  })).filter((item) => item.author);
   return {
     source: 'crossref',
     title: Array.isArray(work.title) ? work.title[0] : work.title || '',
     abstract: stripTags(work.abstract || ''),
     published: datePartsToIso(work.published?.['date-parts'] || work.created?.['date-parts']),
-    authors: (work.author || []).map((author) => [author.given, author.family].filter(Boolean).join(' ')).filter(Boolean),
+    authors: authorAffiliations.map((item) => item.author),
+    affiliations: unique(authorAffiliations.flatMap((item) => item.affiliations)),
+    authorAffiliations: authorAffiliations.filter((item) => item.affiliations.length),
     venue: Array.isArray(work['container-title']) ? work['container-title'][0] : '',
     doi: work.DOI,
     links: [`https://doi.org/${work.DOI}`],
@@ -37,4 +43,8 @@ function datePartsToIso(parts) {
 function isoDaysAgo(days) {
   const date = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
   return date.toISOString().slice(0, 10);
+}
+
+function unique(values) {
+  return Array.from(new Set(values.filter(Boolean)));
 }

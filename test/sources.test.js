@@ -29,6 +29,7 @@ test('maps OpenReview note metadata', () => {
     content: {
       title: { value: 'A multimodal large language model benchmark' },
       authors: { value: ['Ada Lovelace'] },
+      affiliations: { value: ['Analytical Engine Lab'] },
       abstract: { value: 'A benchmark for multimodal large language model evaluation.' },
       keywords: { value: ['VLM', 'benchmark'] }
     }
@@ -38,4 +39,6 @@ test('maps OpenReview note metadata', () => {
   assert.equal(paper.url, 'https://openreview.net/forum?id=forum123');
   assert.equal(paper.pdfUrl, 'https://openreview.net/pdf?id=abc123');
   assert.deepEqual(paper.authors, ['Ada Lovelace']);
+  assert.deepEqual(paper.affiliations, ['Analytical Engine Lab']);
+  assert.deepEqual(paper.authorAffiliations, [{ author: 'Ada Lovelace', affiliations: ['Analytical Engine Lab'] }]);
 });

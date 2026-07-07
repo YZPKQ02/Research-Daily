@@ -12,12 +12,18 @@ export async function searchOpenAlex(config) {
 }
 
 function mapWork(work) {
+  const authorAffiliations = (work.authorships || []).map((item) => ({
+    author: item.author?.display_name,
+    affiliations: (item.institutions || []).map((institution) => institution.display_name).filter(Boolean)
+  })).filter((item) => item.author);
   return {
     source: 'openalex',
     title: work.title || work.display_name || '',
     abstract: invertedIndexToText(work.abstract_inverted_index),
     published: work.publication_date,
-    authors: (work.authorships || []).map((item) => item.author?.display_name).filter(Boolean),
+    authors: authorAffiliations.map((item) => item.author),
+    affiliations: unique(authorAffiliations.flatMap((item) => item.affiliations)),
+    authorAffiliations: authorAffiliations.filter((item) => item.affiliations.length),
     venue: work.primary_location?.source?.display_name || work.host_venue?.display_name || '',
     doi: work.doi?.replace(/^https:\/\/doi.org\//, ''),
     openAlexId: work.id,
@@ -40,4 +46,8 @@ function invertedIndexToText(index) {
 function isoDaysAgo(days) {
   const date = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
   return date.toISOString().slice(0, 10);
+}
+
+function unique(values) {
+  return Array.from(new Set(values.filter(Boolean)));
 }

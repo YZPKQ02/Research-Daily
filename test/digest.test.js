@@ -10,6 +10,7 @@ test('builds digest subject and HTML', () => {
       venue: 'arXiv',
       published: '2026-07-01',
       authors: ['Ada Lovelace'],
+      affiliations: ['Analytical Engine Lab'],
       url: 'https://example.com',
       mainFigure: {
         url: 'https://example.com/figure.png',
@@ -50,9 +51,65 @@ test('builds digest subject and HTML', () => {
 
   assert.match(digest.subject, /Daily \| agents/);
   assert.match(digest.html, /Paper &lt;A&gt;/);
+  assert.match(digest.html, /Affiliations/);
+  assert.match(digest.html, /Analytical Engine Lab/);
   assert.match(digest.html, /class="tag"/);
   assert.match(digest.html, /Open image if it does not load/);
   assert.match(digest.text, /Candidates: 10/);
   assert.match(digest.text, /Problem/);
   assert.match(digest.text, /Recent Trend Snapshot/);
+});
+
+test('builds Chinese digest labels when configured', () => {
+  const digest = buildDigest([
+    {
+      title: 'Paper A',
+      abstract: 'Useful abstract',
+      venue: 'arXiv',
+      published: '2026-07-01',
+      authors: ['Ada Lovelace'],
+      authorAffiliations: [{ author: 'Ada Lovelace', affiliations: ['Analytical Engine Lab'] }],
+      url: 'https://example.com',
+      scoring: {
+        displayScore: 6,
+        taskTags: [],
+        rationale: 'Matches topic.',
+        scores: { topic: 20, method: 10, journal: 9, network: 0, applied: 5, archival: 5 }
+      }
+    }
+  ], {
+    email: { subjectPrefix: 'Daily' },
+    researchProfile: { field: 'agents' },
+    digest: { language: 'zh' }
+  });
+
+  assert.match(digest.html, /候选文献/);
+  assert.match(digest.html, /作者单位/);
+  assert.match(digest.html, /Ada Lovelace: Analytical Engine Lab/);
+  assert.match(digest.html, /打开论文/);
+});
+
+test('omits figure preview when no image is available', () => {
+  const digest = buildDigest([
+    {
+      title: 'Paper without figure',
+      abstract: 'Useful abstract',
+      venue: 'arXiv',
+      published: '2026-07-01',
+      authors: ['Ada Lovelace'],
+      url: 'https://example.com',
+      mainFigure: null,
+      scoring: {
+        displayScore: 6,
+        taskTags: [],
+        rationale: 'Matches topic.',
+        scores: { topic: 20, method: 10, journal: 9, network: 0, applied: 5, archival: 5 }
+      }
+    }
+  ], {
+    email: { subjectPrefix: 'Daily' },
+    researchProfile: { field: 'agents' }
+  });
+
+  assert.doesNotMatch(digest.html, /Figure preview|No reliable preview image|image-fallback/);
 });

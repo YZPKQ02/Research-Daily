@@ -25,18 +25,33 @@ function parseArxiv(xml, lookbackDays) {
 function parseEntry(entry) {
   const id = text(entry, 'id');
   const arxivId = id.split('/abs/')[1];
+  const authorAffiliations = parseAuthors(entry);
   return {
     source: 'arxiv',
     title: clean(text(entry, 'title')),
     abstract: clean(text(entry, 'summary')),
     published: text(entry, 'published'),
     updated: text(entry, 'updated'),
-    authors: [...entry.matchAll(/<author>\s*<name>([\s\S]*?)<\/name>\s*<\/author>/g)].map((match) => decode(match[1])),
+    authors: authorAffiliations.map((item) => item.author),
+    affiliations: unique(authorAffiliations.flatMap((item) => item.affiliations)),
+    authorAffiliations: authorAffiliations.filter((item) => item.affiliations.length),
     venue: 'arXiv',
     arxivId,
     links: [id],
     url: id
   };
+}
+
+function parseAuthors(entry) {
+  return [...entry.matchAll(/<author>([\s\S]*?)<\/author>/g)].map((match) => {
+    const block = match[1];
+    return {
+      author: clean(text(block, 'name')),
+      affiliations: [...block.matchAll(/<(?:arxiv:)?affiliation[^>]*>([\s\S]*?)<\/(?:arxiv:)?affiliation>/g)]
+        .map((affiliation) => clean(affiliation[1]))
+        .filter(Boolean)
+    };
+  }).filter((item) => item.author);
 }
 
 function text(xml, tag) {
@@ -55,4 +70,8 @@ function decode(value) {
     .replaceAll('&gt;', '>')
     .replaceAll('&quot;', '"')
     .replaceAll('&#39;', "'");
+}
+
+function unique(values) {
+  return Array.from(new Set(values.filter(Boolean)));
 }

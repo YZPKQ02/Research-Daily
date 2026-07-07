@@ -23,6 +23,8 @@ function mapNote(note, venue) {
   const content = note.content || {};
   const title = value(content.title);
   const authors = value(content.authors) || [];
+  const affiliations = normalizeList(value(content.affiliations) || value(content.author_affiliations));
+  const authorList = Array.isArray(authors) ? authors : String(authors).split(',').map((author) => author.trim()).filter(Boolean);
   const abstract = value(content.abstract) || '';
   const pdf = note.pdf ? new URL(note.pdf, 'https://openreview.net').toString() : null;
   const forumUrl = `https://openreview.net/forum?id=${note.forum || note.id}`;
@@ -31,7 +33,12 @@ function mapNote(note, venue) {
     title,
     abstract,
     published: dateFromTimestamp(note.cdate || note.mdate),
-    authors: Array.isArray(authors) ? authors : String(authors).split(',').map((author) => author.trim()).filter(Boolean),
+    authors: authorList,
+    affiliations,
+    authorAffiliations: authorList.map((author, index) => ({
+      author,
+      affiliations: affiliations[index] ? [affiliations[index]] : []
+    })).filter((item) => item.affiliations.length),
     venue: `${venue.venue || 'OpenReview'} ${venue.year || ''}`.trim(),
     openReviewId: note.id,
     links: [forumUrl, pdf].filter(Boolean),
@@ -56,6 +63,12 @@ function extractSignals(content) {
 function value(field) {
   if (field && typeof field === 'object' && 'value' in field) return field.value;
   return field;
+}
+
+function normalizeList(value) {
+  if (Array.isArray(value)) return value.map((item) => String(item).trim()).filter(Boolean);
+  if (!value) return [];
+  return String(value).split(/[;,]/).map((item) => item.trim()).filter(Boolean);
 }
 
 function defaultVenues() {

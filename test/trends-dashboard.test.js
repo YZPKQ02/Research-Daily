@@ -27,6 +27,7 @@ test('builds dashboard HTML with latest papers', () => {
       title: 'Paper A',
       venue: 'CVPR 2026',
       url: 'https://example.com',
+      affiliations: ['Vision Lab'],
       scoring: { displayScore: 8.8, taskTags: ['3D generation'] },
       readingAssessment: { priority: 'Read today' },
       fineRead: { contribution: 'A useful 3D generation paper.' }
@@ -36,4 +37,25 @@ test('builds dashboard HTML with latest papers', () => {
   assert.match(html, /Research Daily Dashboard/);
   assert.match(html, /Paper A/);
   assert.match(html, /3D generation/);
+  assert.match(html, /Affiliations/);
+  assert.match(html, /Vision Lab/);
+});
+
+test('builds Chinese dashboard labels', () => {
+  const html = buildDashboardHtml({
+    researchProfile: { field: 'computer vision' },
+    digest: { language: 'zh' }
+  }, [
+    {
+      title: 'Paper A',
+      venue: 'CVPR 2026',
+      url: 'https://example.com',
+      scoring: { displayScore: 8.8, taskTags: [] },
+      readingAssessment: { priority: 'Read today' }
+    }
+  ], { summary: { runCount: 1 } });
+
+  assert.match(html, /文献日报看板/);
+  assert.match(html, /精选文献/);
+  assert.match(html, /最新文献/);
 });
