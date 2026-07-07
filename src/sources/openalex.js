@@ -1,5 +1,7 @@
+import { buildSearchTerms } from '../venues.js';
+
 export async function searchOpenAlex(config) {
-  const search = encodeURIComponent(config.researchProfile.keywords.join(' OR '));
+  const search = encodeURIComponent(buildSearchTerms(config.researchProfile).join(' OR '));
   const fromDate = isoDaysAgo(config.search.lookbackDays);
   const perPage = config.search.candidatePoolSize;
   const url = `https://api.openalex.org/works?search=${search}&filter=from_publication_date:${fromDate}&sort=publication_date:desc&per-page=${perPage}`;

@@ -28,9 +28,11 @@ function renderPaper(paper, index) {
   const authors = paper.authors?.slice(0, 6).join(', ') || 'Unknown authors';
   const moreAuthors = paper.authors?.length > 6 ? ' et al.' : '';
   const link = paper.url || paper.links?.[0] || '';
+  const taskTags = paper.scoring.taskTags?.length ? ` | Tasks: ${paper.scoring.taskTags.join(', ')}` : '';
+  const venueTier = paper.scoring.venueTier ? ` | ${paper.scoring.venueTier}` : '';
   return `<section class="paper">
     <h2>#${index + 1} ${escapeHtml(paper.title)}</h2>
-    <p class="meta">${escapeHtml(paper.venue || paper.source || 'Unknown source')}, ${escapeHtml((paper.published || '').slice(0, 4))} | ${escapeHtml(authors)}${moreAuthors} | <span class="score">${paper.scoring.displayScore}/10</span></p>
+    <p class="meta">${escapeHtml(paper.venue || paper.source || 'Unknown source')}, ${escapeHtml((paper.published || '').slice(0, 4))} | ${escapeHtml(authors)}${moreAuthors} | <span class="score">${paper.scoring.displayScore}/10</span>${escapeHtml(venueTier)}${escapeHtml(taskTags)}</p>
     <p><strong>One-line value:</strong> ${escapeHtml(paper.scoring.rationale)}</p>
     <p class="abstract"><strong>Abstract:</strong> ${escapeHtml(paper.abstract || 'No abstract available from source metadata.')}</p>
     ${paper.mainFigure ? `<figure><img src="${escapeHtml(paper.mainFigure.url)}" alt="Main figure"><figcaption>${escapeHtml(paper.mainFigure.caption || 'Main figure')}</figcaption></figure>` : '<p class="meta">Main figure: not available from open metadata.</p>'}

@@ -1,5 +1,7 @@
+import { buildSearchTerms } from '../venues.js';
+
 export async function searchCrossref(config) {
-  const query = encodeURIComponent(config.researchProfile.keywords.join(' '));
+  const query = encodeURIComponent(buildSearchTerms(config.researchProfile).join(' '));
   const fromDate = isoDaysAgo(config.search.lookbackDays);
   const rows = config.search.candidatePoolSize;
   const url = `https://api.crossref.org/works?query=${query}&filter=from-pub-date:${fromDate}&sort=published&order=desc&rows=${rows}`;

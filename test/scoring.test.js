@@ -33,3 +33,21 @@ test('filters papers below topic gate', () => {
   assert.equal(ranked.length, 1);
   assert.match(ranked[0].title, /LLM agent/);
 });
+
+test('boosts computer vision top venues and detects generation tasks', () => {
+  const result = scorePaper({
+    title: 'Text-to-3D generation with Gaussian splatting',
+    abstract: 'A diffusion model for 3D generation with benchmark evaluation and open source code.',
+    venue: 'IEEE/CVF Conference on Computer Vision and Pattern Recognition',
+    doi: '10.1109/example'
+  }, {
+    keywords: ['3D generation', 'Gaussian splatting', 'diffusion model'],
+    subtopics: ['text-to-3D generation'],
+    excludeKeywords: [],
+    importantAuthorsOrOrgs: []
+  });
+
+  assert.equal(result.scores.journal, 15);
+  assert.equal(result.venueTier, 'Top CS/CV conference');
+  assert.ok(result.taskTags.includes('3D generation'));
+});

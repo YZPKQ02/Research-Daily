@@ -1,29 +1,86 @@
 {
   "researchProfile": {
-    "field": "large language model agents",
+    "field": "computer vision generation and multimodal large models",
     "subtopics": [
-      "LLM agents",
-      "tool use",
-      "multi-agent collaboration",
-      "agent evaluation"
+      "image generation",
+      "video generation",
+      "3D generation",
+      "multimodal large language models",
+      "vision-language models",
+      "vision foundation models"
     ],
     "keywords": [
-      "large language model agent",
-      "LLM agent",
-      "tool use language model",
-      "multi-agent language models",
-      "agent benchmark"
+      "image generation",
+      "text-to-image generation",
+      "video generation",
+      "text-to-video generation",
+      "3D generation",
+      "text-to-3D generation",
+      "Gaussian splatting",
+      "NeRF",
+      "multimodal large language model",
+      "vision-language model",
+      "large multimodal model",
+      "visual instruction tuning",
+      "diffusion model"
     ],
     "excludeKeywords": [
-      "robot navigation"
+      "medical image segmentation",
+      "remote sensing",
+      "autonomous driving only"
     ],
     "importantAuthorsOrOrgs": [
       "OpenAI",
       "Anthropic",
       "Google DeepMind",
+      "Meta AI",
+      "NVIDIA",
+      "Adobe Research",
+      "Stability AI",
       "Stanford",
-      "Tsinghua"
-    ]
+      "UC Berkeley",
+      "Tsinghua",
+      "Peking University"
+    ],
+    "venueSources": {
+      "flagshipConferences": [
+        "CVPR",
+        "ICCV",
+        "ECCV",
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "AAAI",
+        "IJCAI",
+        "ACM Multimedia",
+        "SIGGRAPH",
+        "SIGGRAPH Asia"
+      ],
+      "flagshipJournals": [
+        "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "International Journal of Computer Vision",
+        "IEEE Transactions on Image Processing",
+        "IEEE Transactions on Multimedia",
+        "ACM Transactions on Graphics",
+        "IEEE Transactions on Visualization and Computer Graphics"
+      ],
+      "aliases": {
+        "CVPR": ["Computer Vision and Pattern Recognition", "IEEE/CVF Conference on Computer Vision and Pattern Recognition"],
+        "ICCV": ["International Conference on Computer Vision", "IEEE/CVF International Conference on Computer Vision"],
+        "ECCV": ["European Conference on Computer Vision"],
+        "NeurIPS": ["Neural Information Processing Systems", "Advances in Neural Information Processing Systems"],
+        "ICML": ["International Conference on Machine Learning"],
+        "ICLR": ["International Conference on Learning Representations"],
+        "AAAI": ["AAAI Conference on Artificial Intelligence"],
+        "IJCAI": ["International Joint Conference on Artificial Intelligence"],
+        "TPAMI": ["IEEE Transactions on Pattern Analysis and Machine Intelligence", "PAMI"],
+        "IJCV": ["International Journal of Computer Vision"],
+        "TIP": ["IEEE Transactions on Image Processing"],
+        "TMM": ["IEEE Transactions on Multimedia"],
+        "TOG": ["ACM Transactions on Graphics"],
+        "TVCG": ["IEEE Transactions on Visualization and Computer Graphics"]
+      }
+    }
   },
   "search": {
     "lookbackDays": 7,
