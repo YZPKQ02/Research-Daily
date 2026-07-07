@@ -6,6 +6,7 @@ import { buildDigest } from './digest.js';
 import { sendEmail } from './email.js';
 import { writeDashboard } from './dashboard.js';
 import { applyFeedback, ensureFeedbackTemplate, loadFeedback, sortByAdjustedScore } from './feedback.js';
+import { enrichAffiliations } from './affiliations.js';
 import { enrichMainFigures } from './figures.js';
 import { enrichFineRead } from './fine-read.js';
 import { enrichPaperLinks } from './links.js';
@@ -24,7 +25,8 @@ async function main() {
   const ranked = rankPapers(deduped, config.researchProfile, config.search.candidatePoolSize);
   const feedbackRanked = sortByAdjustedScore(applyFeedback(ranked, feedback)).slice(0, config.search.finalSelectionCount);
   const withLinks = await enrichPaperLinks(feedbackRanked);
-  const withFigures = await enrichMainFigures(withLinks);
+  const withAffiliations = await enrichAffiliations(withLinks);
+  const withFigures = await enrichMainFigures(withAffiliations);
   const assessed = assessReadingValue(withFigures);
   const enriched = enrichFineRead(assessed, config.researchProfile);
   const trends = await updateTrends(config, enriched, { candidateCount: deduped.length });
