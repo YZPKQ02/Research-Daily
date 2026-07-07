@@ -21,6 +21,19 @@
 
 ![Research Daily deployment preview](docs/deployment-preview.svg)
 
+## Email Content Guide
+
+The top of each email includes a compact visual guide so readers know what the digest contains before reading every paper:
+
+| Card | What it tells the reader |
+| --- | --- |
+| Trend snapshot | Whether recent runs are shifting toward specific tasks or reading priorities. |
+| Selected papers | How many papers made it into the final digest after scoring and feedback ranking. |
+| Reading insights | How many papers include structured problem, method, evidence, limitation, and research-value notes. |
+| Author affiliations | How many institution entries were found from source metadata or arXiv HTML. |
+| Paper figures | How many reliable paper figures were embedded. Captions are omitted to avoid encoding noise. |
+| Links and archive | How many papers expose project pages, GitHub repositories, demos, datasets, dashboard links, or archive entries. |
+
 ## Star History
 
 <a href="https://www.star-history.com/?type=date&repos=YZPKQ02%2FResearch-Daily">

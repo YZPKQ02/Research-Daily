@@ -15,6 +15,12 @@ export function buildDigest(papers, config, metadata = {}) {
     .header h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
     .summary { padding: 16px 24px; background: #f0f7ff; border-bottom: 1px solid #d8e8f8; }
     .metric { display: inline-block; margin: 4px 12px 4px 0; padding: 6px 10px; background: #ffffff; border: 1px solid #bcccdc; border-radius: 6px; font-size: 13px; }
+    .guide { padding: 18px 24px; background: #ffffff; border-bottom: 1px solid #d8dee9; }
+    .guide h2 { margin: 0 0 12px; color: #102a43; font-size: 18px; line-height: 1.3; }
+    .guide-card { display: inline-block; vertical-align: top; width: 204px; min-height: 112px; margin: 0 8px 10px 0; padding: 12px; border: 1px solid #d8dee9; border-top: 4px solid #0b7285; border-radius: 6px; background: #f8fafc; }
+    .guide-card strong { display: block; color: #102a43; margin-bottom: 5px; font-size: 14px; }
+    .guide-card span { display: inline-block; color: #ffffff; background: #0b7285; padding: 2px 7px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .guide-card p { margin: 0; color: #52606d; font-size: 13px; line-height: 1.4; }
     .paper { border-top: 1px solid #d8dee9; padding: 22px 24px; }
     .paper h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; color: #102a43; }
     .meta { color: #52606d; font-size: 13px; }
@@ -52,6 +58,7 @@ export function buildDigest(papers, config, metadata = {}) {
       ${metadata.errors?.length ? `<div class="meta">${escapeHtml(labels.sourceWarnings)}: ${escapeHtml(metadata.errors.join('; '))}</div>` : ''}
       ${metadata.dashboardPath ? `<div class="meta">${escapeHtml(labels.dashboard)}: ${escapeHtml(metadata.dashboardPath)}</div>` : ''}
     </div>
+    ${renderEmailGuide(papers, metadata, labels)}
     ${metadata.trends?.summary ? renderTrendSummary(metadata.trends.summary, labels) : ''}
     ${papers.map((paper, index) => renderPaper(paper, index, labels)).join('')}
   </div>
@@ -87,6 +94,31 @@ function renderPaper(paper, index, labels) {
       ${link ? `<a href="${escapeHtml(link)}">${escapeHtml(labels.openPaper)}</a>` : ''}
     </p>
   </section>`;
+}
+
+function renderEmailGuide(papers, metadata, labels) {
+  const stats = {
+    papers: papers.length,
+    insights: papers.filter((paper) => paper.fineRead).length,
+    affiliations: papers.reduce((count, paper) => count + getAffiliations(paper).length, 0),
+    figures: papers.filter((paper) => paper.mainFigure?.type === 'image').length,
+    artifacts: papers.filter((paper) => paper.projectPage || paper.githubRepo || paper.codeLinks?.length || paper.demoLinks?.length || paper.datasetLinks?.length).length,
+    trends: metadata.trends?.summary ? 1 : 0
+  };
+  const t = (key, fallback) => labels[key] || fallback;
+  return `<section class="guide">
+    <h2>${escapeHtml(t('emailGuideTitle', 'What is in this email'))}</h2>
+    ${renderGuideCard(stats.trends, t('guideTrendTitle', 'Trend snapshot'), t('guideTrendText', 'Recent task and reading-priority distribution.'))}
+    ${renderGuideCard(stats.papers, t('guidePapersTitle', 'Selected papers'), t('guidePapersText', 'Ranked papers with venue, score, authors, and reading priority.'))}
+    ${renderGuideCard(stats.insights, t('guideInsightsTitle', 'Reading insights'), t('guideInsightsText', 'Problem, method, evidence, limitation, and research value.'))}
+    ${renderGuideCard(stats.affiliations, t('guideAffiliationsTitle', 'Author affiliations'), t('guideAffiliationsText', 'Universities, labs, institutes, or companies when metadata is available.'))}
+    ${renderGuideCard(stats.figures, t('guideFiguresTitle', 'Paper figures'), t('guideFiguresText', 'Representative paper figures when a reliable image is found.'))}
+    ${renderGuideCard(stats.artifacts, t('guideLinksTitle', 'Links and archive'), t('guideLinksText', 'Paper, project, GitHub, dashboard, and local archive links.'))}
+  </section>`;
+}
+
+function renderGuideCard(count, title, text) {
+  return `<div class="guide-card"><span>${escapeHtml(count)}</span><strong>${escapeHtml(title)}</strong><p>${escapeHtml(text)}</p></div>`;
 }
 
 function renderFineRead(fineRead, labels) {

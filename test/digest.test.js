@@ -51,6 +51,12 @@ test('builds digest subject and HTML', () => {
 
   assert.match(digest.subject, /Daily \| agents/);
   assert.match(digest.html, /Paper &lt;A&gt;/);
+  assert.match(digest.html, /What is in this email/);
+  assert.match(digest.html, /Trend snapshot/);
+  assert.match(digest.html, /Selected papers/);
+  assert.match(digest.html, /Reading insights/);
+  assert.match(digest.html, /Author affiliations/);
+  assert.match(digest.html, /Paper figures/);
   assert.match(digest.html, /class="venue-badge"/);
   assert.match(digest.html, /Affiliations/);
   assert.match(digest.html, /class="affiliation-line">Analytical Engine Lab/);
