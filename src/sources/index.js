@@ -1,11 +1,15 @@
 import { searchArxiv } from './arxiv.js';
 import { searchCrossref } from './crossref.js';
+import { searchCvf } from './cvf.js';
 import { searchOpenAlex } from './openalex.js';
+import { searchOpenReview } from './openreview.js';
 
 const SEARCHERS = {
   arxiv: searchArxiv,
   openalex: searchOpenAlex,
-  crossref: searchCrossref
+  crossref: searchCrossref,
+  cvf: searchCvf,
+  openreview: searchOpenReview
 };
 
 export async function searchAllSources(config) {

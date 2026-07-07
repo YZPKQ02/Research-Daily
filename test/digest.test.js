@@ -11,6 +11,14 @@ test('builds digest subject and HTML', () => {
       published: '2026-07-01',
       authors: ['Ada Lovelace'],
       url: 'https://example.com',
+      projectPage: 'https://example.com/project',
+      githubRepo: 'https://github.com/org/paper',
+      artifactSummary: 'project page, code',
+      readingAssessment: {
+        priority: 'Read today',
+        reason: 'High topic score with strong venue or usable artifacts.',
+        depth: 'Abstract + links checked'
+      },
       scoring: {
         displayScore: 8.4,
         rationale: 'Matches topic.',

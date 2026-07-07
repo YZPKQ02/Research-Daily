@@ -5,6 +5,8 @@ import { dedupePapers } from './dedupe.js';
 import { buildDigest } from './digest.js';
 import { sendEmail } from './email.js';
 import { enrichMainFigures } from './figures.js';
+import { enrichPaperLinks } from './links.js';
+import { assessReadingValue } from './reading.js';
 import { rankPapers } from './scoring.js';
 import { searchAllSources } from './sources/index.js';
 
@@ -14,7 +16,9 @@ async function main() {
   const { papers, errors } = await searchAllSources(config);
   const deduped = dedupePapers(papers).slice(0, config.search.candidatePoolSize);
   const ranked = rankPapers(deduped, config.researchProfile, config.search.finalSelectionCount);
-  const enriched = await enrichMainFigures(ranked);
+  const withLinks = await enrichPaperLinks(ranked);
+  const withFigures = await enrichMainFigures(withLinks);
+  const enriched = assessReadingValue(withFigures);
   const digest = buildDigest(enriched, config, { candidateCount: deduped.length, errors });
   const archived = await archiveDigest(config, digest, enriched);
 

@@ -86,7 +86,23 @@
     "lookbackDays": 7,
     "candidatePoolSize": 30,
     "finalSelectionCount": 5,
-    "sources": ["arxiv", "openalex", "crossref"]
+    "sources": ["arxiv", "openalex", "crossref", "cvf", "openreview"]
+  },
+  "sourceOptions": {
+    "cvfOpenAccess": {
+      "events": [
+        { "venue": "CVPR", "year": 2026, "url": "https://openaccess.thecvf.com/CVPR2026?day=all" },
+        { "venue": "ICCV", "year": 2025, "url": "https://openaccess.thecvf.com/ICCV2025?day=all" },
+        { "venue": "ECCV", "year": 2026, "url": "https://openaccess.thecvf.com/ECCV2026?day=all" }
+      ]
+    },
+    "openReview": {
+      "venues": [
+        { "venue": "ICLR", "year": 2026, "invitation": "ICLR.cc/2026/Conference/-/Submission", "limit": 100 },
+        { "venue": "NeurIPS", "year": 2026, "invitation": "NeurIPS.cc/2026/Conference/-/Submission", "limit": 100 },
+        { "venue": "ICML", "year": 2026, "invitation": "ICML.cc/2026/Conference/-/Submission", "limit": 100 }
+      ]
+    }
   },
   "email": {
     "from": "Research Daily <your-account@example.com>",
