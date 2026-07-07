@@ -1,0 +1,50 @@
+{
+  "researchProfile": {
+    "field": "large language model agents",
+    "subtopics": [
+      "LLM agents",
+      "tool use",
+      "multi-agent collaboration",
+      "agent evaluation"
+    ],
+    "keywords": [
+      "large language model agent",
+      "LLM agent",
+      "tool use language model",
+      "multi-agent language models",
+      "agent benchmark"
+    ],
+    "excludeKeywords": [
+      "robot navigation"
+    ],
+    "importantAuthorsOrOrgs": [
+      "OpenAI",
+      "Anthropic",
+      "Google DeepMind",
+      "Stanford",
+      "Tsinghua"
+    ]
+  },
+  "search": {
+    "lookbackDays": 7,
+    "candidatePoolSize": 30,
+    "finalSelectionCount": 5,
+    "sources": ["arxiv", "openalex", "crossref"]
+  },
+  "email": {
+    "from": "Research Daily <your-account@example.com>",
+    "to": ["recipient@example.com"],
+    "subjectPrefix": "Research Daily"
+  },
+  "smtp": {
+    "host": "smtp.example.com",
+    "port": 587,
+    "secure": false,
+    "user": "your-account@example.com",
+    "pass": "use-app-password-here"
+  },
+  "archive": {
+    "enabled": true,
+    "path": "data/archive"
+  }
+}

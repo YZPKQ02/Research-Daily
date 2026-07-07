@@ -1,0 +1,52 @@
+export function buildDigest(papers, config, metadata = {}) {
+  const date = new Date().toISOString().slice(0, 10);
+  const title = `${config.email.subjectPrefix || 'Research Daily'} | ${config.researchProfile.field} | ${date}`;
+  const html = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: Arial, sans-serif; color: #1f2933; line-height: 1.5; }
+    .paper { border-top: 1px solid #d8dee9; padding: 18px 0; }
+    .meta { color: #52606d; font-size: 13px; }
+    .score { font-weight: 700; color: #0b7285; }
+    img { max-width: 680px; width: 100%; height: auto; border: 1px solid #d8dee9; }
+    .abstract { background: #f5f7fa; padding: 12px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>${escapeHtml(title)}</h1>
+  <p class="meta">Candidate pool: ${metadata.candidateCount || papers.length} -> selected: ${papers.length}</p>
+  ${metadata.errors?.length ? `<p class="meta">Source warnings: ${escapeHtml(metadata.errors.join('; '))}</p>` : ''}
+  ${papers.map((paper, index) => renderPaper(paper, index)).join('')}
+</body>
+</html>`;
+  return { subject: title, html, text: htmlToText(html) };
+}
+
+function renderPaper(paper, index) {
+  const authors = paper.authors?.slice(0, 6).join(', ') || 'Unknown authors';
+  const moreAuthors = paper.authors?.length > 6 ? ' et al.' : '';
+  const link = paper.url || paper.links?.[0] || '';
+  return `<section class="paper">
+    <h2>#${index + 1} ${escapeHtml(paper.title)}</h2>
+    <p class="meta">${escapeHtml(paper.venue || paper.source || 'Unknown source')}, ${escapeHtml((paper.published || '').slice(0, 4))} | ${escapeHtml(authors)}${moreAuthors} | <span class="score">${paper.scoring.displayScore}/10</span></p>
+    <p><strong>One-line value:</strong> ${escapeHtml(paper.scoring.rationale)}</p>
+    <p class="abstract"><strong>Abstract:</strong> ${escapeHtml(paper.abstract || 'No abstract available from source metadata.')}</p>
+    ${paper.mainFigure ? `<figure><img src="${escapeHtml(paper.mainFigure.url)}" alt="Main figure"><figcaption>${escapeHtml(paper.mainFigure.caption || 'Main figure')}</figcaption></figure>` : '<p class="meta">Main figure: not available from open metadata.</p>'}
+    <p class="meta">Scores: topic ${paper.scoring.scores.topic}/35, method ${paper.scoring.scores.method}/20, source ${paper.scoring.scores.journal}/15, network ${paper.scoring.scores.network}/10, applied ${paper.scoring.scores.applied}/10, archive ${paper.scoring.scores.archival}/10</p>
+    ${link ? `<p><a href="${escapeHtml(link)}">Open paper</a></p>` : ''}
+  </section>`;
+}
+
+function htmlToText(html) {
+  return html.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function escapeHtml(value = '') {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}

@@ -1,0 +1,14 @@
+{
+  "name": "research-daily",
+  "version": "0.1.0",
+  "description": "Daily literature monitoring and email digest for researchers.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
