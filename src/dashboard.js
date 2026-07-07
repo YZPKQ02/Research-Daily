@@ -29,7 +29,11 @@ export function buildDashboardHtml(config, papers, trends = {}) {
     .card { background: #fff; border: 1px solid #dde2e8; border-radius: 8px; padding: 14px; }
     .paper { background: #fff; border: 1px solid #dde2e8; border-radius: 8px; padding: 14px; margin: 12px 0; }
     .meta { color: #66788a; font-size: 13px; }
+    .venue-badge { display: inline-block; color: #102a43; background: #e7f5ff; border: 1px solid #74c0fc; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
     .score { color: #0b7285; font-weight: 700; }
+    .affiliations { margin: 8px 0 10px; padding: 10px 12px; background: #f8fafc; border: 1px solid #e4e7eb; border-radius: 6px; }
+    .affiliations strong { display: block; margin-bottom: 5px; color: #334e68; }
+    .affiliation-line { color: #66788a; font-size: 13px; margin: 2px 0; }
     .summary-note { border-left: 4px solid #0b7285; background: #eefafb; padding: 10px 12px; margin: 12px 0; border-radius: 0 6px 6px 0; }
     .paper-actions { margin-top: 10px; }
     .tag { display: inline-block; border: 1px solid #c7d2fe; color: #3730a3; padding: 2px 6px; border-radius: 999px; font-size: 12px; margin: 2px; }
@@ -78,25 +82,29 @@ function countCard(title, counts = {}, labels) {
 function renderPaper(paper, labels) {
   const tags = (paper.scoring?.taskTags || []).map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('');
   const link = paper.projectPage || paper.githubRepo || paper.url || paper.links?.[0];
-  const affiliations = formatAffiliations(paper);
+  const affiliations = getAffiliations(paper);
+  const venue = paper.venue || paper.source || labels.unknownSource;
   return `<article class="paper">
     <h3>${escapeHtml(paper.title)}</h3>
-    <div class="meta">${escapeHtml(paper.venue || paper.source || labels.unknownSource)} | <span class="score">${paper.scoring?.displayScore || '-'}/10</span> | ${escapeHtml(paper.readingAssessment?.priority || labels.unrated)}</div>
-    ${affiliations ? `<div class="meta">${escapeHtml(labels.affiliations)}: ${escapeHtml(affiliations)}</div>` : ''}
+    <div class="meta"><span class="venue-badge">${escapeHtml(venue)}</span> | <span class="score">${paper.scoring?.displayScore || '-'}/10</span> | ${escapeHtml(paper.readingAssessment?.priority || labels.unrated)}</div>
+    ${renderAffiliations(affiliations, labels)}
     <div class="summary-note">${escapeHtml(paper.fineRead?.contribution || paper.scoring?.rationale || '')}</div>
     <div>${tags}</div>
     ${link ? `<p class="paper-actions"><a href="${escapeHtml(link)}">${escapeHtml(labels.open)}</a></p>` : ''}
   </article>`;
 }
 
-function formatAffiliations(paper) {
-  if (paper.authorAffiliations?.length) {
-    return paper.authorAffiliations
-      .filter((item) => item.author && item.affiliations?.length)
-      .map((item) => `${item.author}: ${item.affiliations.join(', ')}`)
-      .join('; ');
-  }
-  return (paper.affiliations || []).join('; ');
+function renderAffiliations(affiliations, labels) {
+  if (!affiliations.length) return '';
+  return `<div class="affiliations"><strong>${escapeHtml(labels.affiliations)}</strong>${affiliations.map((affiliation) => `<div class="affiliation-line">${escapeHtml(affiliation)}</div>`).join('')}</div>`;
+}
+
+function getAffiliations(paper) {
+  const values = [
+    ...(paper.affiliations || []),
+    ...(paper.authorAffiliations || []).flatMap((item) => item.affiliations || [])
+  ];
+  return Array.from(new Set(values.filter(Boolean)));
 }
 
 function escapeHtml(value = '') {

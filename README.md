@@ -21,6 +21,10 @@
 
 ![Research Daily deployment preview](docs/deployment-preview.svg)
 
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=YZPKQ02/Research-Daily&type=Date)](https://star-history.com/#YZPKQ02/Research-Daily&Date)
+
 一次 dry-run 或正式运行后，项目会生成这些可查看产物：
 
 | 产物 | 默认位置 | 用途 |

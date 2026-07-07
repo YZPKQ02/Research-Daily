@@ -51,8 +51,9 @@ test('builds digest subject and HTML', () => {
 
   assert.match(digest.subject, /Daily \| agents/);
   assert.match(digest.html, /Paper &lt;A&gt;/);
+  assert.match(digest.html, /class="venue-badge"/);
   assert.match(digest.html, /Affiliations/);
-  assert.match(digest.html, /Analytical Engine Lab/);
+  assert.match(digest.html, /class="affiliation-line">Analytical Engine Lab/);
   assert.match(digest.html, /class="tag"/);
   assert.match(digest.html, /Open image if it does not load/);
   assert.match(digest.text, /Candidates: 10/);
@@ -85,7 +86,7 @@ test('builds Chinese digest labels when configured', () => {
 
   assert.match(digest.html, /候选文献/);
   assert.match(digest.html, /作者单位/);
-  assert.match(digest.html, /Ada Lovelace: Analytical Engine Lab/);
+  assert.match(digest.html, /class="affiliation-line">Analytical Engine Lab/);
   assert.match(digest.html, /打开论文/);
 });
 

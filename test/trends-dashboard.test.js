@@ -37,8 +37,9 @@ test('builds dashboard HTML with latest papers', () => {
   assert.match(html, /Research Daily Dashboard/);
   assert.match(html, /Paper A/);
   assert.match(html, /3D generation/);
+  assert.match(html, /class="venue-badge"/);
   assert.match(html, /Affiliations/);
-  assert.match(html, /Vision Lab/);
+  assert.match(html, /class="affiliation-line">Vision Lab/);
 });
 
 test('builds Chinese dashboard labels', () => {

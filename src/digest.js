@@ -18,9 +18,13 @@ export function buildDigest(papers, config, metadata = {}) {
     .paper { border-top: 1px solid #d8dee9; padding: 22px 24px; }
     .paper h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; color: #102a43; }
     .meta { color: #52606d; font-size: 13px; }
+    .venue-badge { display: inline-block; color: #102a43; background: #e7f5ff; border: 1px solid #74c0fc; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
     .score { display: inline-block; font-weight: 700; color: #ffffff; background: #0b7285; padding: 3px 8px; border-radius: 999px; }
     .decision { display: inline-block; font-weight: 700; color: #ffffff; background: #5f3dc4; padding: 3px 8px; border-radius: 999px; }
     .tag { display: inline-block; margin: 3px 4px 3px 0; padding: 3px 8px; color: #1d4ed8; background: #dbeafe; border-radius: 999px; font-size: 12px; }
+    .affiliations { margin: 8px 0 10px; padding: 10px 12px; background: #f8fafc; border: 1px solid #e4e7eb; border-radius: 6px; }
+    .affiliations strong { display: block; margin-bottom: 5px; color: #334e68; }
+    .affiliation-line { color: #52606d; font-size: 13px; margin: 2px 0; }
     .note { border-left: 4px solid #f59f00; background: #fff8e6; padding: 10px 12px; margin: 12px 0; border-radius: 0 6px 6px 0; }
     .insight-grid { margin: 12px 0; }
     .insight-card { border: 1px solid #d8dee9; border-left-width: 4px; padding: 10px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; background: #ffffff; }
@@ -63,11 +67,12 @@ function renderPaper(paper, index, labels) {
   const venueTier = paper.scoring.venueTier ? ` | ${paper.scoring.venueTier}` : '';
   const feedback = paper.scoring.feedbackAdjustment ? ` | Feedback ${paper.scoring.feedbackAdjustment > 0 ? '+' : ''}${paper.scoring.feedbackAdjustment}` : '';
   const artifacts = paper.artifactSummary ? `${labels.artifacts}: ${paper.artifactSummary}` : '';
-  const affiliations = formatAffiliations(paper);
+  const affiliations = getAffiliations(paper);
+  const venue = paper.venue || paper.source || labels.unknownSource;
   return `<section class="paper">
     <h2>#${index + 1} ${escapeHtml(paper.title)}</h2>
-    <p class="meta">${escapeHtml(paper.venue || paper.source || labels.unknownSource)}, ${escapeHtml((paper.published || '').slice(0, 4))} | ${escapeHtml(authors)}${moreAuthors} | <span class="score">${paper.scoring.displayScore}/10</span>${escapeHtml(venueTier)}${escapeHtml(feedback)}</p>
-    ${affiliations ? `<p class="meta"><strong>${escapeHtml(labels.affiliations)}:</strong> ${escapeHtml(affiliations)}</p>` : ''}
+    <p class="meta"><span class="venue-badge">${escapeHtml(venue)}</span> ${escapeHtml((paper.published || '').slice(0, 4))} | ${escapeHtml(authors)}${moreAuthors} | <span class="score">${paper.scoring.displayScore}/10</span>${escapeHtml(venueTier)}${escapeHtml(feedback)}</p>
+    ${renderAffiliations(affiliations, labels)}
     ${renderTags(paper.scoring.taskTags || [])}
     ${paper.readingAssessment ? `<p><span class="decision">${escapeHtml(paper.readingAssessment.priority)}</span> ${escapeHtml(paper.readingAssessment.reason)} <span class="meta">(${escapeHtml(paper.readingAssessment.depth)})</span></p>` : ''}
     <div class="note"><strong>${escapeHtml(labels.whyItMatters)}:</strong> ${escapeHtml(paper.scoring.rationale)}</div>
@@ -123,14 +128,17 @@ function renderFigure(figure, labels) {
   </figure>`;
 }
 
-function formatAffiliations(paper) {
-  if (paper.authorAffiliations?.length) {
-    return paper.authorAffiliations
-      .filter((item) => item.author && item.affiliations?.length)
-      .map((item) => `${item.author}: ${item.affiliations.join(', ')}`)
-      .join('; ');
-  }
-  return (paper.affiliations || []).join('; ');
+function renderAffiliations(affiliations, labels) {
+  if (!affiliations.length) return '';
+  return `<div class="affiliations"><strong>${escapeHtml(labels.affiliations)}</strong>${affiliations.map((affiliation) => `<div class="affiliation-line">${escapeHtml(affiliation)}</div>`).join('')}</div>`;
+}
+
+function getAffiliations(paper) {
+  const values = [
+    ...(paper.affiliations || []),
+    ...(paper.authorAffiliations || []).flatMap((item) => item.affiliations || [])
+  ];
+  return Array.from(new Set(values.filter(Boolean)));
 }
 
 function topCounts(counts = {}) {
