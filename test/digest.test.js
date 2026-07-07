@@ -55,7 +55,7 @@ test('builds digest subject and HTML', () => {
   assert.match(digest.html, /Affiliations/);
   assert.match(digest.html, /class="affiliation-line">Analytical Engine Lab/);
   assert.match(digest.html, /class="tag"/);
-  assert.match(digest.html, /Open image if it does not load/);
+  assert.doesNotMatch(digest.html, /<figcaption|Open image if it does not load|Main figure<\/figcaption>/);
   assert.match(digest.text, /Candidates: 10/);
   assert.match(digest.text, /Problem/);
   assert.match(digest.text, /Recent Trend Snapshot/);

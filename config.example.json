@@ -110,7 +110,7 @@
     "subjectPrefix": "Research Daily"
   },
   "digest": {
-    "language": "zh"
+    "language": "en"
   },
   "smtp": {
     "host": "smtp.example.com",

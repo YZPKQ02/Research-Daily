@@ -23,7 +23,13 @@
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=YZPKQ02/Research-Daily&type=Date)](https://star-history.com/#YZPKQ02/Research-Daily&Date)
+<a href="https://www.star-history.com/?type=date&repos=YZPKQ02%2FResearch-Daily">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=YZPKQ02/Research-Daily&type=date&theme=dark&legend=top-left&sealed_token=nukAd1LVE9QobHJmqrJploWpPW6zxwgtwCk73E_z4gMWwTkqfyUNEHhk9QXFUyModzHEYwTzWh29Ky1HlhdDE_IrzxppIOqE6prrUYUhPf3WpcwIx1SEzg" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=YZPKQ02/Research-Daily&type=date&legend=top-left&sealed_token=nukAd1LVE9QobHJmqrJploWpPW6zxwgtwCk73E_z4gMWwTkqfyUNEHhk9QXFUyModzHEYwTzWh29Ky1HlhdDE_IrzxppIOqE6prrUYUhPf3WpcwIx1SEzg" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=YZPKQ02/Research-Daily&type=date&legend=top-left&sealed_token=nukAd1LVE9QobHJmqrJploWpPW6zxwgtwCk73E_z4gMWwTkqfyUNEHhk9QXFUyModzHEYwTzWh29Ky1HlhdDE_IrzxppIOqE6prrUYUhPf3WpcwIx1SEzg" />
+ </picture>
+</a>
 
 一次 dry-run 或正式运行后，项目会生成这些可查看产物：
 

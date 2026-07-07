@@ -78,7 +78,7 @@ function renderPaper(paper, index, labels) {
     <div class="note"><strong>${escapeHtml(labels.whyItMatters)}:</strong> ${escapeHtml(paper.scoring.rationale)}</div>
     ${paper.fineRead ? renderFineRead(paper.fineRead, labels) : ''}
     <p class="abstract"><strong>${escapeHtml(labels.abstract)}:</strong> ${escapeHtml(paper.abstract || 'No abstract available from source metadata.')}</p>
-    ${renderFigure(paper.mainFigure, labels)}
+    ${renderFigure(paper.mainFigure)}
     ${artifacts ? `<p class="meta">${escapeHtml(artifacts)}</p>` : ''}
     <p class="meta">${escapeHtml(labels.scores)}: ${escapeHtml(labels.topic)} ${paper.scoring.scores.topic}/35, ${escapeHtml(labels.method.toLowerCase())} ${paper.scoring.scores.method}/20, ${escapeHtml(labels.source)} ${paper.scoring.scores.journal}/15, ${escapeHtml(labels.network)} ${paper.scoring.scores.network}/10, ${escapeHtml(labels.applied)} ${paper.scoring.scores.applied}/10, ${escapeHtml(labels.archive)} ${paper.scoring.scores.archival}/10</p>
     <p class="links">
@@ -120,11 +120,10 @@ function renderTags(tags) {
   return `<div>${tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</div>`;
 }
 
-function renderFigure(figure, labels) {
+function renderFigure(figure) {
   if (!figure || figure.type !== 'image') return '';
   return `<figure>
     <a href="${escapeHtml(figure.url)}"><img src="${escapeHtml(figure.url)}" alt="Main figure"></a>
-    <figcaption>${escapeHtml(figure.caption || 'Main figure')}<br><a href="${escapeHtml(figure.url)}">${escapeHtml(labels.openImage)}</a></figcaption>
   </figure>`;
 }
 
